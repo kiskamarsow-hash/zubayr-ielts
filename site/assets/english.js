@@ -186,7 +186,7 @@
       del: function () { toneC(340, 0.06, 0.12, 'sine', 0, 260); },
       tap: function () { toneC(760, 0.05, 0.12, 'sine', 0, 560); },
       ok: function () { tone(587.33, 0.24, 0.12, 'sine'); tone(1174.66, 0.14, 0.02, 'sine'); tone(880, 0.26, 0.11, 'triangle', 0.09); tone(1760, 0.16, 0.015, 'sine', 0.09); },
-      bad: function () { tone(110, 0.06, 0.2, 'sine', 0, 82); sBurst(0.02, 0.04, 420, 0.7); tone(106, 0.07, 0.15, 'sine', 0.1, 80); sBurst(0.02, 0.03, 400, 0.7, 0.1); },
+      bad: function () { toneC(220, 0.16, 0.15, 'sine', 0, 150); },
       muted: function () { return MUTE; },
       mute: function (m) { MUTE = !!m; ls('zi-ge-mute', MUTE ? '1' : '0'); }
     };
