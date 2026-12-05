@@ -309,3 +309,40 @@ html.zi-v2 .lp-b:hover {
     transition: none !important;
   }
 }
+
+/* ---------- Light mode motion ---------- */
+html.zi-v2:not(.dk)::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background: conic-gradient(from var(--zv-ang) at 60% 35%,
+      transparent 0deg, rgba(200, 16, 46, .07) 60deg, transparent 120deg,
+      rgba(245, 158, 11, .05) 200deg, transparent 260deg);
+  filter: blur(90px);
+  animation: zv-spin 40s linear infinite;
+}
+
+html.zi-v2:not(.dk) .lp-mock {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(rgba(255, 255, 255, .96), rgba(255, 255, 255, .96)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(20, 20, 23, .10) 0deg, rgba(200, 16, 46, .75) 40deg,
+      rgba(20, 20, 23, .10) 90deg, rgba(20, 20, 23, .10) 360deg) border-box !important;
+  animation: zv-spin 6s linear infinite, zv-levitate 6.4s ease-in-out infinite;
+}
+
+html.zi-v2:not(.dk) .btn.red {
+  animation: zv-btn-glow-light 2.8s ease-in-out infinite;
+}
+
+html.zi-v2:not(.dk) .lp-bar s {
+  box-shadow: 0 0 10px -2px rgba(200, 16, 46, .45);
+}
+
+@keyframes zv-btn-glow-light {
+  0%, 100% { box-shadow: 0 6px 18px -8px rgba(200, 16, 46, .55); }
+  50% { box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 26px -4px rgba(200, 16, 46, .5); }
+}

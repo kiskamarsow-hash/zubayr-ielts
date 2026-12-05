@@ -638,3 +638,108 @@ html.zi-v2.zi-dk .zai-b {
     background-image: none;
   }
 }
+
+/* ---------------------------------------------------------------------
+   14. Alive in light mode too (same motion, light colours)
+   --------------------------------------------------------------------- */
+html.zi-v2:not(.zi-dk)::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background: conic-gradient(from var(--zv-ang) at 60% 40%,
+      transparent 0deg, rgba(200, 16, 46, .07) 60deg, transparent 120deg,
+      rgba(245, 158, 11, .05) 200deg, transparent 260deg);
+  filter: blur(90px);
+  animation: zv-spin 40s linear infinite;
+}
+
+html.zi-v2:not(.zi-dk) .hello h1 {
+  background: linear-gradient(110deg, #141417 0%, #141417 38%, #c8102e 50%, #141417 62%, #141417 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: zv-text-flow 7s ease-in-out infinite;
+}
+
+html.zi-v2:not(.zi-dk) .goal {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(rgba(255, 255, 255, .94), rgba(255, 255, 255, .94)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(20, 20, 23, .10) 0deg, rgba(200, 16, 46, .75) 40deg,
+      rgba(20, 20, 23, .10) 90deg, rgba(20, 20, 23, .10) 360deg) border-box !important;
+  animation: zv-spin 6s linear infinite;
+}
+
+html.zi-v2:not(.zi-dk) .goal .big em {
+  display: inline-block;
+  animation: zv-breathe-light 3.2s ease-in-out infinite;
+}
+
+html.zi-v2:not(.zi-dk) .meter > i,
+html.zi-v2:not(.zi-dk) .bar > i {
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .45) 50%, transparent 100%),
+    var(--zv-grad) !important;
+  background-size: 45% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 9999px;
+  box-shadow: 0 0 10px -2px rgba(200, 16, 46, .45);
+  animation: zv-shimmer 2.6s ease-in-out infinite;
+}
+
+html.zi-v2:not(.zi-dk) .btn.red {
+  animation: zv-btn-glow-light 2.8s ease-in-out infinite;
+}
+
+html.zi-v2:not(.zi-dk) .btn.red:hover {
+  animation-play-state: paused;
+}
+
+html.zi-v2:not(.zi-dk) .skill .ico {
+  animation: zv-bob 4.5s ease-in-out infinite;
+}
+
+html.zi-v2:not(.zi-dk) .skill:nth-child(2n) .ico { animation-delay: -1.5s; }
+html.zi-v2:not(.zi-dk) .skill:nth-child(3n) .ico { animation-delay: -3s; }
+
+html.zi-v2:not(.zi-dk) .skill:hover .ico {
+  animation-duration: 1.4s;
+}
+
+html.zi-v2:not(.zi-dk) .rail a[aria-current=page] {
+  animation: zv-edge 3.6s ease-in-out infinite;
+}
+
+html.zi-v2:not(.zi-dk) .zai-b {
+  animation: zv-float 6.8s ease-in-out infinite, zv-halo 2.6s ease-out infinite;
+}
+
+@keyframes zv-breathe-light {
+  0%, 100% { text-shadow: 0 0 14px rgba(200, 16, 46, .18); scale: 1; }
+  50% { text-shadow: 0 0 26px rgba(200, 16, 46, .38); scale: 1.04; }
+}
+
+@keyframes zv-btn-glow-light {
+  0%, 100% { box-shadow: 0 6px 18px -8px rgba(200, 16, 46, .55); }
+  50% { box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 26px -4px rgba(200, 16, 46, .5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.zi-v2:not(.zi-dk)::before,
+  html.zi-v2:not(.zi-dk) .hello h1,
+  html.zi-v2:not(.zi-dk) .goal,
+  html.zi-v2:not(.zi-dk) .goal .big em,
+  html.zi-v2:not(.zi-dk) .meter > i,
+  html.zi-v2:not(.zi-dk) .bar > i,
+  html.zi-v2:not(.zi-dk) .btn.red,
+  html.zi-v2:not(.zi-dk) .skill .ico,
+  html.zi-v2:not(.zi-dk) .rail a[aria-current=page],
+  html.zi-v2:not(.zi-dk) .zai-b {
+    animation: none !important;
+  }
+}
