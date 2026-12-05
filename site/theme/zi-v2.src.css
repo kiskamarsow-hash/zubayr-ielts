@@ -1,0 +1,207 @@
+/* =====================================================================
+   Zubayr IELTS — "Living Study" layer (v2)
+   Loaded only when <html> has .zi-v2 (preview flag, see zi-v2.loader.js).
+   Adds: obsidian-glass dark theme, display/mono typography, cursor
+   spotlight, staggered spring entrances, ambient floating light.
+   Never changes markup, copy, layout structure or behaviour.
+   ===================================================================== */
+
+/* ---------- fonts (latin subsets, self-contained) ---------- */
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(__PJS700__) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(__PJS800__) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(__JBM500__) format("woff2")}
+
+@property --zv-a{syntax:"<number>";inherits:false;initial-value:0}
+
+html.zi-v2{
+  --zv-spring:cubic-bezier(.22,1,.36,1);
+  --zv-fluid:cubic-bezier(.16,1,.3,1);
+  --zv-display:"Plus Jakarta Sans",Inter,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --zv-crimson:#c8102e;
+  --zv-rose:#ff3b5c;
+  --zv-amber:#f59e0b;
+  --r:14px;
+}
+
+/* ---------- typography: display face on headings, numbers ---------- */
+html.zi-v2 .main h1,
+html.zi-v2 .main h2,
+html.zi-v2 .hello,
+html.zi-v2 .sec-h,
+html.zi-v2 .stat .num,
+html.zi-v2 .goal .big,
+html.zi-v2 .big{font-family:var(--zv-display);letter-spacing:-.02em}
+html.zi-v2 .main h1{font-weight:800}
+
+/* ---------- light theme: keep the cream look, add warmth + depth ---------- */
+html.zi-v2:not(.zi-dk) body{
+  background-image:
+    radial-gradient(900px 600px at 85% -10%,rgba(200,16,46,.05),transparent 60%),
+    radial-gradient(700px 500px at 10% 110%,rgba(245,158,11,.05),transparent 60%);
+  background-attachment:fixed;
+}
+
+/* =====================================================================
+   OBSIDIAN — dark theme (re-skins the existing .zi-dk mode)
+   ===================================================================== */
+html.zi-v2.zi-dk{
+  --bg:#09090d;
+  --card:rgba(18,18,24,.72);
+  --ink:#ececf1;
+  --ink2:#b4b8c2;
+  --ink3:#8b909b;
+  --line:rgba(255,255,255,.085);
+  --line2:rgba(255,255,255,.16);
+  --redsoft:rgba(200,16,46,.16);
+  --greensoft:rgba(23,120,74,.18);
+  --ambersoft:rgba(245,158,11,.14);
+}
+html.zi-v2.zi-dk{background:#09090d!important;color:#ececf1}
+/* body stays transparent so the ambient orbs (z-index:-1) show through */
+html.zi-v2.zi-dk body{background:transparent!important;color:#ececf1}
+
+/* ambient light: two slow-drifting crimson / amber orbs behind everything */
+html.zi-v2.zi-dk body::before,
+html.zi-v2.zi-dk body::after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
+  filter:blur(80px);will-change:transform;
+}
+html.zi-v2.zi-dk body::before{
+  width:560px;height:560px;top:-160px;right:-120px;
+  background:radial-gradient(circle,rgba(200,16,46,.20),transparent 68%);
+  animation:zv-orb-a 22s ease-in-out infinite;
+}
+html.zi-v2.zi-dk body::after{
+  width:520px;height:520px;bottom:-200px;left:12%;
+  background:radial-gradient(circle,rgba(245,158,11,.10),transparent 70%);
+  animation:zv-orb-b 28s ease-in-out infinite;
+}
+html.zi-v2.zi-dk .main{position:relative;z-index:0}
+
+/* sidebar: deep translucent slab with a hairline edge */
+html.zi-v2.zi-dk .rail{
+  background:rgba(10,10,14,.82)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  border-right:1px solid rgba(255,255,255,.06)!important;
+}
+html.zi-v2.zi-dk .rail a[aria-current=page]{
+  background:rgba(255,255,255,.06)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+
+/* frosted glass surfaces */
+html.zi-v2.zi-dk .card,
+html.zi-v2.zi-dk .zx-card,
+html.zi-v2.zi-dk .stat,
+html.zi-v2.zi-dk .skill,
+html.zi-v2.zi-dk .test,
+html.zi-v2.zi-dk .goal,
+html.zi-v2.zi-dk .rows,
+html.zi-v2.zi-dk .seg,
+html.zi-v2.zi-dk .tabs-m{
+  background-color:rgba(22,22,30,.66)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  border-color:rgba(255,255,255,.085)!important;
+  box-shadow:0 14px 38px -12px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+html.zi-v2.zi-dk .test:hover,
+html.zi-v2.zi-dk .skill:hover,
+html.zi-v2.zi-dk .card:hover{
+  border-color:rgba(255,59,92,.32)!important;
+  box-shadow:0 24px 52px -14px rgba(0,0,0,.8),0 0 28px -8px rgba(200,16,46,.28),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+
+/* primary buttons: crimson with a soft glow */
+html.zi-v2.zi-dk .btn.red,
+html.zi-v2.zi-dk .btn:not(.ghost):not(.grey):not(.sm){
+  box-shadow:0 8px 24px -10px rgba(200,16,46,.65),inset 0 1px 0 rgba(255,255,255,.18)!important;
+}
+html.zi-v2.zi-dk .btn.ghost,
+html.zi-v2.zi-dk .icon-btn,
+html.zi-v2.zi-dk .chip{
+  background-color:rgba(255,255,255,.04)!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+html.zi-v2.zi-dk .seg button[aria-selected=true]{background-color:rgba(255,255,255,.08)!important}
+
+/* small labels read as mono "instrument" text, rose accents stay legible */
+html.zi-v2.zi-dk .meter,
+html.zi-v2.zi-dk .bar{background-color:rgba(255,255,255,.07)!important}
+html.zi-v2.zi-dk ::selection{background:rgba(255,59,92,.35);color:#fff}
+
+/* =====================================================================
+   CURSOR SPOTLIGHT — a soft light that follows the pointer on surfaces.
+   zi-v2.loader.js sets --mx/--my on the hovered element.
+   Uses a registered property so it fades, and never touches ::before.
+   ===================================================================== */
+html.zi-v2 .card,
+html.zi-v2 .stat,
+html.zi-v2 .skill,
+html.zi-v2 .test{
+  --zv-a:0;
+  background-image:radial-gradient(480px circle at var(--mx,50%) var(--my,50%),rgba(200,16,46,calc(.06 * var(--zv-a))),rgba(245,158,11,calc(.03 * var(--zv-a))) 42%,transparent 72%);
+  transition:--zv-a .4s ease,transform .3s var(--zv-spring),box-shadow .35s var(--zv-spring),border-color .3s,background-color .3s;
+}
+html.zi-v2.zi-dk .card,
+html.zi-v2.zi-dk .stat,
+html.zi-v2.zi-dk .skill,
+html.zi-v2.zi-dk .test{
+  background-image:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(255,59,92,calc(.13 * var(--zv-a))),rgba(245,158,11,calc(.05 * var(--zv-a))) 42%,transparent 74%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 60%);
+}
+html.zi-v2 .card:hover,
+html.zi-v2 .stat:hover,
+html.zi-v2 .skill:hover,
+html.zi-v2 .test:hover{--zv-a:1}
+
+/* =====================================================================
+   ENTRANCES — page content rises in, staggered, on every render.
+   fill-mode "backwards" only: no transform remains afterwards, so fixed
+   modals / sticky elements inside are never affected.
+   ===================================================================== */
+html.zi-v2 .main>*,
+html.zi-v2 .main .grid>*{animation:zv-rise .7s var(--zv-spring) backwards}
+html.zi-v2 .main>*:nth-child(2){animation-delay:.05s}
+html.zi-v2 .main>*:nth-child(3){animation-delay:.10s}
+html.zi-v2 .main>*:nth-child(4){animation-delay:.15s}
+html.zi-v2 .main>*:nth-child(5){animation-delay:.20s}
+html.zi-v2 .main>*:nth-child(n+6){animation-delay:.25s}
+html.zi-v2 .main .grid>*:nth-child(2){animation-delay:.08s}
+html.zi-v2 .main .grid>*:nth-child(3){animation-delay:.14s}
+html.zi-v2 .main .grid>*:nth-child(4){animation-delay:.20s}
+html.zi-v2 .main .grid>*:nth-child(n+5){animation-delay:.24s}
+
+/* floating: brand dot breathes, the AI-mentor bubble levitates */
+html.zi-v2 .brand i{position:relative}
+html.zi-v2 .brand i::after{
+  content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 2px rgba(200,16,46,.45);opacity:0;animation:zv-ring 3.2s ease-out infinite;
+}
+html.zi-v2 .zai-b{animation:zv-float 6.8s ease-in-out infinite}
+html.zi-v2 .zai-b:hover{animation-play-state:paused}
+
+@keyframes zv-rise{from{opacity:0;transform:translate3d(0,14px,0) scale(.99)}to{opacity:1;transform:none}}
+@keyframes zv-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+@keyframes zv-ring{0%{transform:scale(.9);opacity:.7}70%,100%{transform:scale(1.5);opacity:0}}
+@keyframes zv-orb-a{0%,100%{transform:translate3d(0,0,0) scale(1)}33%{transform:translate3d(-60px,40px,0) scale(1.08)}66%{transform:translate3d(30px,-30px,0) scale(.94)}}
+@keyframes zv-orb-b{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(70px,-40px,0) scale(1.1)}}
+
+/* theme switch: colours glide instead of snapping */
+html.zi-v2.zv-swap *,
+html.zi-v2.zv-swap *::before,
+html.zi-v2.zv-swap *::after{transition:background-color .45s var(--zv-fluid),border-color .45s var(--zv-fluid),color .35s var(--zv-fluid)!important}
+
+/* ---------- accessibility: no motion when the device asks for less ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.zi-v2 .main>*,
+  html.zi-v2 .main .grid>*,
+  html.zi-v2 .zai-b,
+  html.zi-v2 .brand i::after,
+  html.zi-v2.zi-dk body::before,
+  html.zi-v2.zi-dk body::after{animation:none!important}
+  html.zi-v2 .card,html.zi-v2 .stat,html.zi-v2 .skill,html.zi-v2 .test{transition:none!important}
+}
+/* touch screens: no spotlight (no hover pointer) */
+@media (hover:none){
+  html.zi-v2 .card,html.zi-v2 .stat,html.zi-v2 .skill,html.zi-v2 .test{background-image:none}
+}
