@@ -177,12 +177,14 @@
     function sEnv(g, t, v, a, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
     function tone(f, d, v, type, at, f2) { if (MUTE) return; var A = ac(); if (!A) return; var t = A.currentTime + (at || 0), o = A.createOscillator(), g = A.createGain(), lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); sEnv(g, t, v, 0.004, d); o.connect(lp); lp.connect(g); g.connect(A.destination); o.start(t); o.stop(t + d + 0.03); }
     function sBurst(d, v, fc, q, at) { if (MUTE) return; var A = ac(); if (!A) return; var t = A.currentTime + (at || 0), src = A.createBufferSource(), bp = A.createBiquadFilter(), g = A.createGain(); src.buffer = noiseBuf(A); bp.type = 'bandpass'; bp.frequency.value = fc; bp.Q.value = q || 0.8; sEnv(g, t, v, 0.0015, d); src.connect(bp); bp.connect(g); g.connect(A.destination); src.start(t, Math.random() * 0.02); src.stop(t + d + 0.02); }
+    /* original creamy click voice (unchanged from before), now respecting mute */
+    function toneC(f, d, v, type, at, f2) { if (MUTE) return; var A = ac(); if (!A) return; var t = A.currentTime + (at || 0), o = A.createOscillator(), g = A.createGain(), lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.min(0.6, v * 1.25), t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(lp); lp.connect(g); g.connect(A.destination); o.start(t); o.stop(t + d + 0.02); }
     /* warm thock: low-mid triangle transient + short filtered noise, +-4% pitch/velocity */
     function thock(f, v, d) { var ff = vary(f), vv = vary(v); tone(ff, d, vv, 'triangle', 0, ff * 0.7); tone(ff * 2.01, d * 0.5, vv * 0.18, 'sine'); sBurst(d * 0.7, vv * 0.5, vary(1500), 0.8); }
     var SND = {
-      key: function () { thock(250, 0.24, 0.025); },
-      del: function () { thock(140, 0.16, 0.02); },
-      tap: function () { thock(200, 0.13, 0.02); },
+      key: function () { toneC(400 + Math.random() * 30, 0.075, 0.2, 'sine', 0, 270); toneC(190, 0.045, 0.12, 'sine', 0, 130); toneC(800 + Math.random() * 40, 0.012, 0.012, 'sine'); },
+      del: function () { toneC(340, 0.06, 0.12, 'sine', 0, 260); },
+      tap: function () { toneC(760, 0.05, 0.12, 'sine', 0, 560); },
       ok: function () { tone(587.33, 0.24, 0.12, 'sine'); tone(1174.66, 0.14, 0.02, 'sine'); tone(880, 0.26, 0.11, 'triangle', 0.09); tone(1760, 0.16, 0.015, 'sine', 0.09); },
       bad: function () { tone(110, 0.06, 0.2, 'sine', 0, 82); sBurst(0.02, 0.04, 420, 0.7); tone(106, 0.07, 0.15, 'sine', 0.1, 80); sBurst(0.02, 0.03, 400, 0.7, 0.1); },
       muted: function () { return MUTE; },
