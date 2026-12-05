@@ -1152,3 +1152,14 @@ html.zi-v2.zi-dk:not(.dk):has(.au) {
 
 html.zi-v2 .goal .r { border-top-color: var(--line) !important; }
 html.zi-v2.zi-dk .goal .r { border-top-color: rgba(255, 255, 255, .07) !important; }
+
+/* 21. (6 Dec) Soft rotating glow restored (replaces the static glow in section 19);
+   lite mode no longer removes popup blur. Live D1 copy is the source of truth for this step. */
+html.zi-v2::before {
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(200,16,46,.055) 60deg, rgba(255,59,92,.03) 120deg,
+    transparent 180deg, rgba(200,16,46,.04) 250deg, rgba(255,59,92,.02) 310deg, transparent 360deg) !important;
+  filter: blur(110px) !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.zi-v2::before { animation: zv-rot 80s linear infinite !important; will-change: transform; }
+}
