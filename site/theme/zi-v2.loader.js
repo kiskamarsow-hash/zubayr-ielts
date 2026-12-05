@@ -5,8 +5,8 @@
   var D = document.documentElement, ls = window.localStorage;
   try {
     var q = /[?&]zi-v2=([01])/.exec(location.search);
-    if (q) { if (q[1] === '1') ls.setItem('zi-v2', '1'); else ls.removeItem('zi-v2'); }
-    if (ls.getItem('zi-v2') !== '1') return;
+    if (q) { if (q[1] === '0') ls.setItem('zi-v2', '0'); else ls.removeItem('zi-v2'); }
+    if (ls.getItem('zi-v2') === '0') return; /* live for everyone; ?zi-v2=0 opts out */
   } catch (e) { return; }
   if (/^\/tests\//.test(location.pathname)) return; /* test pages keep their own exam UI for now */
   if (D.classList.contains('zi-v2')) return;
@@ -23,6 +23,7 @@
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   function chosen() { try { var t = ls.getItem('zi-theme'); return t === 'dark' || t === 'light' ? t : null; } catch (e) { return null; } }
   function apply() {
+    return; /* live for everyone: keep each student's own theme choice */
     if (chosen() || !mq) return;
     if (mq.matches !== D.classList.contains('zi-dk')) {
       D.classList.add('zv-swap'); D.classList.toggle('zi-dk', mq.matches);
