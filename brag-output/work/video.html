@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Zubayr IELTS launch video. Every frame is render(t): a pure function of time. -->
+<link rel="stylesheet" href="home.css">
+<script src="english.js"></script><!-- the project's real file: injects the dictation tile CSS (#geCss) -->
+<style>
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f4f2ec}
+  .sc{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column}
+  .lp-dk{font-size:26px;letter-spacing:.14em;margin:0 0 30px}
+  /* scene 1: the project's dictation tiles, scaled up */
+  #s1 .cap{font:600 46px/1.2 Inter,sans-serif;color:#5b6270;margin:0 0 96px}
+  #s1 .wrap{transform:scale(3.3);transform-origin:center}
+  #s1 .ge-typ{gap:12px 22px;padding:14px 18px}
+  #s1 .ge-typ i.c b{display:inline-block}
+  #s1 .ge-chk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:2}
+  #s1 .ge-chk circle{fill:#e5f3eb;stroke:#17784a;stroke-width:1.5}
+  #s1 .ge-chk path{fill:none;stroke:#17784a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:27}
+  #s1 .ge-ring{position:absolute;inset:-4px;border-radius:11px;box-shadow:0 0 0 3px rgba(200,16,46,.26);pointer-events:none}
+  #s1 .glow{position:absolute;inset:-4px -6px;border-radius:14px;background:rgba(23,120,74,.08);pointer-events:none}
+  /* scene 2: hero */
+  #s2{align-items:flex-start;padding-left:250px}
+  #s2 .logo{font-size:34px;gap:18px;margin:0 0 70px;color:#14171c}#s2 .logo i{font-size:15px}
+  #s2 .logo i{transform:scale(2.1);transform-origin:left center;margin-right:48px}
+  #s2 .lp-pill{font-size:30px;padding:12px 26px;margin-bottom:34px}
+  #s2 h1{font:800 132px/1.04 Inter,sans-serif;letter-spacing:-.045em;margin:0;max-width:1450px}
+  #s2 h1 em{font-style:normal;color:#c8102e;display:inline-block}
+  #s2 h1 .hw{display:inline-block;margin-right:.24em}
+  /* scenes 3-4: the homepage demo stage */
+  .stg{transform:scale(1.9);transform-origin:center}
+  .stg .lp-stage{width:760px;min-height:360px}
+  .stg .lp-scn{opacity:1;transform:none}
+  .stg .lp-qs span.ok{transform:none}
+  .stg .lp-essay ins{opacity:0}
+  /* scene 5: stats */
+  #s5 .lp-stats{grid-template-columns:repeat(6,1fr);width:1640px;margin:0}
+  #s5 .lp-stats div{padding:46px 40px}
+  #s5 .lp-stats b{font-size:84px}
+  #s5 .lp-stats span{font-size:28px}
+  /* scene 6: the site's closing card */
+  #s6 .lp-end{width:1500px;margin:0;padding:96px 60px 88px;box-sizing:border-box}
+  #s6 .lp-end h2{font-size:104px;line-height:1.08;margin:0 0 56px;letter-spacing:-.04em}
+  #s6 .btn{height:96px;padding:0 54px;font-size:38px;border-radius:24px}
+  #s6 .url{font:700 34px Inter,sans-serif;color:#c9ccd2;margin-top:44px;letter-spacing:.02em}
+</style></head><body>
+
+<section class="sc" id="s1">
+  <span class="lp-dk">● DICTATION</span>
+  <p class="cap">Hear a sentence, type it letter by letter.</p>
+  <div class="wrap"><div class="ge-typ" id="typ"></div></div>
+</section>
+
+<section class="sc" id="s2">
+  <span class="logo"><i aria-hidden="true"></i>ZUBAYR IELTS</span>
+  <span class="lp-pill">Free · No card needed</span>
+  <h1><span class="hw">IELTS</span><span class="hw">practice</span><span class="hw">that</span><br><span class="hw">feels</span><span class="hw">like</span><em>the real exam</em></h1>
+</section>
+
+<section class="sc" id="s3"><div class="stg"><div class="lp-stage"><div class="lp-scn">
+  <h4>Listening test</h4><p class="s">Real exam timing. Instant marking and your band.</p>
+  <div class="lp-qs" id="qs"></div>
+  <div class="lp-score"><b id="sc">0/40</b><em id="bd">Band –</em></div>
+</div></div></div></section>
+
+<section class="sc" id="s4"><div class="stg"><div class="lp-stage"><div class="lp-scn">
+  <h4>Writing + AI feedback</h4><p class="s">Corrections you can learn from, with an estimated band.</p>
+  <p class="lp-essay">In recent years, the number of people living alone <mark>have</mark> <ins>has</ins> increased dramatically. Some argue this is <mark>a positive developments</mark> <ins>a positive development</ins>, while others believe it <mark>effect</mark> <ins>affects</ins> society negatively.</p>
+  <div class="lp-score"><b id="wb">6.5</b><em>Task 2</em></div>
+</div></div></div></section>
+
+<section class="sc" id="s5"><div class="lp-stats" id="stats"></div></section>
+
+<section class="sc" id="s6"><div class="lp-end">
+  <h2>Start practising today.<br>It’s free.</h2>
+  <a class="btn red" id="cta">Create a free account</a>
+  <div class="url">zubayr-ielts.com</div>
+</div></section>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = p => 1 - Math.pow(1 - clamp(p), 3);                 // ease-out cubic
+const spring = p => { p = clamp(p); return p < .6 ? .88 + (1.03 - .88) * eo(p / .6) : 1.03 - .03 * eo((p - .6) / .4); };
+const inOut = (t, a, b, fi = .3, fo = .25) => clamp((t - a) / fi) * clamp((b - t) / fo); // scene presence 0..1
+
+/* ---------- scene 1: the project's ge-typ dictation tiles ---------- */
+const WORDS = ['the', 'real', 'exam'];
+// keystrokes on the 16th-note grid (0.125s at 120 BPM)
+const KEYS = [['t', .125], ['h', .25], ['e', .375], ['r', .5], ['x', .625, 'bad'], ['e', 1.0], ['a', 1.125], ['l', 1.25], ['e', 1.375], ['x', 1.5], ['a', 1.625], ['m', 1.75]];
+const VERIFY = 2.0;
+const typ = $('#typ');
+typ.innerHTML = WORDS.map(w => '<span class="ge-tw">' + w.split('').map(() => '<i class="c"></i>').join('') + '</span>').join('');
+const cells = $$('#typ i.c'), tws = $$('#typ .ge-tw');
+const glow = document.createElement('div'); glow.className = 'glow'; typ.appendChild(glow);
+typ.insertAdjacentHTML('beforeend', '<svg class="ge-chk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M15 24.5l6 6 12-13"/></svg>');
+const chk = $('#typ .ge-chk'), chkPath = $('#typ .ge-chk path');
+// which keystroke fills each cell
+const good = KEYS.filter(k => !k[2]); const miss = { 4: KEYS.find(k => k[2]) };
+let wordDx = null;
+function s1(t) {
+  if (!wordDx) { const bc = typ.getBoundingClientRect(), cx = bc.left + bc.width / 2; wordDx = tws.map(w => { const r = w.getBoundingClientRect(); return (cx - (r.left + r.width / 2)) * .45 / 3.3; }); }
+  const filled = good.filter(k => t >= k[1]).length;
+  cells.forEach((e, k) => {
+    const g = good[k], m = miss[k];
+    e.className = 'c'; e.style.removeProperty('--h'); e.style.transform = ''; e.innerHTML = '';
+    if (g && t >= g[1]) {
+      e.classList.add('f', m ? 'rv' : 'ok', 'fun'); e.style.setProperty('--h', Math.round(150 + k / (cells.length - 1) * 70));
+      const p = (t - g[1]) / .14; e.innerHTML = '<b style="transform:scale(' + spring(p).toFixed(3) + ');opacity:' + clamp(p / .6).toFixed(2) + '">' + g[0] + '</b>';
+    } else if (m && t >= m[1] && t < m[1] + .375) {   // wrong letter: shake + ring
+      const p = (t - m[1]) / .3, d = p < 1 ? Math.sin(p * Math.PI * 5) * 5 * (1 - p) : 0;
+      e.classList.add('no'); e.style.transform = 'translateX(' + d.toFixed(2) + 'px)';
+      e.innerHTML = m[0] + '<span class="ge-ring" style="opacity:' + (p < .35 ? p / .35 : clamp(1 - (p - .35) / .65)).toFixed(2) + '"></span>';
+    }
+    if (k === filled && t < VERIFY) { e.classList.add('on'); if (!e.style.transform) e.style.transform = 'translateY(-2px)'; }
+  });
+  // verify: words merge toward centre (180ms), spring back; checkmark draws; green glow
+  const v = t - VERIFY;
+  tws.forEach((w, i) => {
+    if (v < 0 || v > .52) { w.style.transform = ''; w.style.opacity = ''; w.style.filter = ''; return; }
+    const p = v < .182 ? eo(v / .182) : 1 - eo((v - .182) / .338);
+    w.style.transform = 'translateX(' + (wordDx[i] * p).toFixed(2) + 'px) scale(' + (1 - .14 * p).toFixed(3) + ')';
+    w.style.opacity = (1 - .5 * p).toFixed(2); w.style.filter = 'blur(' + (1.5 * p).toFixed(2) + 'px)';
+  });
+  glow.style.opacity = v < .12 ? 0 : (v < .395 ? (v - .12) / .275 : clamp(1 - (v - .395) / .825)).toFixed(2);
+  const c = v / 1.15; let co = 0, cs = .7;
+  if (v >= 0) { if (c < .22) { co = c / .22; cs = .7 + .34 * eo(c / .22); } else if (c < .3) { co = 1; cs = 1.04 - .04 * (c - .22) / .08; } else if (c < .78) { co = 1; cs = 1; } else { co = 1; cs = 1; } }
+  if (t > 2.75) co = 1; // keep the checkmark settled until the scene exits
+  chk.style.opacity = co.toFixed(2); chk.style.transform = 'scale(' + cs.toFixed(3) + ')';
+  chkPath.style.strokeDashoffset = (27 * (1 - eo(clamp((v - .2) / .28)))).toFixed(2);
+}
+
+/* ---------- scene 2: hero headline, word by word ---------- */
+const hw = $$('#s2 h1 .hw'), em = $('#s2 h1 em');
+function s2(t) {
+  const L = [$('#s2 .logo'), $('#s2 .lp-pill')];
+  L.forEach((e, i) => { const p = eo((t - 3.0 - i * .125) / .3); e.style.opacity = p; e.style.transform = 'translateY(' + (16 * (1 - p)).toFixed(1) + 'px)'; });
+  hw.forEach((e, i) => { const p = eo((t - 3.125 - i * .125) / .3); e.style.opacity = p; e.style.transform = 'translateY(' + (40 * (1 - p)).toFixed(1) + 'px)'; });
+  const p = (t - 3.75) / .3; em.style.opacity = clamp(p * 1.6); em.style.transform = 'scale(' + (t < 3.75 ? .88 : spring(p)).toFixed(3) + ')';
+}
+
+/* ---------- scene 3: listening test, 40 answers marked on 16ths ---------- */
+const qs = $('#qs'); qs.innerHTML = Array.from({ length: 40 }, (_, i) => '<span>' + (i + 1) + '</span>').join('');
+const Q = $$('#qs span'), BAD = { 7: 1, 19: 1, 28: 1, 33: 1 };
+function s3(t) {
+  let sc = 0;
+  Q.forEach((e, k) => { const at = 7.5 + k * .0625, on = t >= at; e.className = on ? (BAD[k + 1] ? 'no' : 'ok') : ''; if (on && !BAD[k + 1]) sc++;
+    const p = (t - at) / .2; e.style.transform = on ? 'scale(' + (p < 1 ? 1 + .12 * Math.sin(clamp(p) * Math.PI) : 1) + ')' : ''; });
+  $('#sc').textContent = sc + '/40';
+  const bd = $('#bd'); bd.textContent = t >= 10.0 ? 'Band 8.0' : 'Band –';
+  bd.style.display = 'inline-block'; bd.style.transform = 'scale(' + (t >= 10 ? spring((t - 10) / .16) : 1).toFixed(3) + ')';
+}
+
+/* ---------- scene 4: writing feedback ---------- */
+const M = $$('#s4 mark'), N = $$('#s4 ins'), FIX = [11.75, 12.5, 13.25];
+function s4(t) {
+  M.forEach((m, k) => m.classList.toggle('fx', t >= FIX[k]));
+  N.forEach((n, k) => n.style.opacity = clamp((t - FIX[k]) / .3));
+  const wb = $('#wb'); wb.textContent = t >= 14.0 ? '7.5' : t >= 13.5 ? '7.0' : '6.5';
+  const last = t >= 14 ? 14 : t >= 13.5 ? 13.5 : -9; wb.style.display = 'inline-block'; wb.style.transform = 'scale(' + (last > 0 ? spring((t - last) / .16) : 1).toFixed(3) + ')';
+}
+
+/* ---------- scene 5: the real stats ---------- */
+const ST = [[37, 'Listening tests'], [38, 'Reading tests'], [338, 'Writing questions'], [135, 'Videos to watch'], [19, 'English articles'], [14, 'Free books']];
+$('#stats').innerHTML = ST.map(s => '<div><b>0</b><span>' + s[1] + '</span></div>').join('');
+const SD = $$('#stats div');
+function s5(t) {
+  SD.forEach((d, i) => { const a = 15.25 + i * .125, p = eo((t - a) / .7);
+    d.querySelector('b').textContent = Math.round(ST[i][0] * p); d.style.opacity = clamp((t - a) / .2); d.style.transform = 'translateY(' + (20 * (1 - eo((t - a) / .3))).toFixed(1) + 'px)'; });
+}
+
+/* ---------- scene 6: closing card ---------- */
+function s6(t) {
+  const h = $('#s6 h2'), b = $('#cta'), u = $('#s6 .url'), card = $('#s6 .lp-end');
+  const pc = eo((t - 17.5) / .35); card.style.transform = 'translateY(' + (40 * (1 - pc)).toFixed(1) + 'px) scale(' + (.97 + .03 * pc).toFixed(3) + ')';
+  const ph = eo((t - 17.55) / .3); h.style.opacity = ph; h.style.transform = 'translateY(' + (24 * (1 - ph)).toFixed(1) + 'px)';
+  const pb = eo((t - 17.875) / .3); b.style.opacity = pb;
+  let bs = .92 + .08 * pb; const pp = t - 18.5; if (pp >= 0 && pp < .25) bs *= 1 - .05 * Math.sin(pp / .25 * Math.PI); // button press on the beat
+  b.style.transform = 'scale(' + bs.toFixed(3) + ')';
+  u.style.opacity = eo((t - 18.0) / .3);
+}
+
+const SCN = [['#s1', 0, 3.0, s1, 0], ['#s2', 3.0, 7.0, s2], ['#s3', 7.0, 11.0, s3], ['#s4', 11.0, 15.0, s4], ['#s5', 15.0, 17.5, s5], ['#s6', 17.5, 20.01, s6]];
+window.render = function (t) {
+  SCN.forEach(([sel, a, b, fn], i) => {
+    const el = $(sel), live = t >= a && t < b;
+    el.style.display = live ? 'flex' : 'none';
+    if (!live) return;
+    fn(t);
+    // dip transitions: in over 0.3s after the cut, out over 0.25s before the next cut (none at the very start/end)
+    const pin = i === 0 ? 1 : eo((t - a) / .3), pout = i === SCN.length - 1 ? 1 : clamp((b - t) / .25);
+    el.style.opacity = Math.min(pin, pout).toFixed(3);
+    el.style.transform = 'translateY(' + (18 * (1 - pin) - 14 * (1 - pout)).toFixed(1) + 'px)';
+  });
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.fonts].map(f => f.load()))).then(() => true);
+</script></body></html>
