@@ -1163,3 +1163,16 @@ html.zi-v2::before {
 @media (prefers-reduced-motion: no-preference) {
   html.zi-v2::before { animation: zv-rot 80s linear infinite !important; will-change: transform; }
 }
+
+/* 22. (6 Dec) Lite mode, stricter: no infinite animations, no orbs, no entrance animations,
+   no colour fades on theme switch, quicker sidebar. zi-v2-fx.js also detects software
+   rendering (no GPU) and skips cross-page view transitions in lite mode. */
+html.zi-v2.zv-lite .skill .ico, html.zi-v2.zv-lite .zai-b, html.zi-v2.zv-lite .brand i::after,
+html.zi-v2.zv-lite .au-card, html.zi-v2.zv-lite .lp-mock, html.zi-v2.zv-lite .lp-c1, html.zi-v2.zv-lite .lp-c2,
+html.zi-v2.zv-lite .main > *, html.zi-v2.zv-lite .main .grid > *, html.zi-v2.zv-lite .zs .zv-eq i { animation: none !important; }
+html.zi-v2.zv-lite body::before, html.zi-v2.zv-lite body::after { content: none !important; }
+html.zi-v2.zv-lite .zfs { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.zi-v2.zv-lite.zv-swap *, html.zi-v2.zv-lite.zv-swap *::before, html.zi-v2.zv-lite.zv-swap *::after { transition: none !important; }
+html.zi-v2.zv-lite .rail .nmore-p { transition: grid-template-rows .2s ease-out !important; }
+html.zi-v2.zv-lite .rail .nmore-p a, html.zi-v2.zv-lite .rail .nmore.open .nmore-p a { transition: opacity .15s ease !important; transition-delay: 0s !important; transform: none !important; }
+html.zi-v2.zv-lite .card, html.zi-v2.zv-lite .stat, html.zi-v2.zv-lite .skill, html.zi-v2.zv-lite .test, html.zi-v2.zv-lite .goal { transition: none !important; }
