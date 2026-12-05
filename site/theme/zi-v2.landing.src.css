@@ -456,3 +456,49 @@ html.zi-v2.zv-lite .skill,
 html.zi-v2.zv-lite .test {
   background-image: none !important;
 }
+/* -- calmer background glow (no rotating sweep) -- */
+html.zi-v2::before {
+  animation: none !important;
+  rotate: none !important;
+  will-change: auto !important;
+  filter: none !important;
+  background: radial-gradient(55% 45% at 72% 18%, rgba(200, 16, 46, .07), transparent 70%),
+              radial-gradient(45% 40% at 18% 85%, rgba(255, 59, 92, .04), transparent 70%) !important;
+}
+html.zi-v2:not(.dk)::before {
+  background: radial-gradient(55% 45% at 75% 15%, rgba(214, 120, 60, .08), transparent 70%),
+              radial-gradient(45% 40% at 15% 90%, rgba(179, 18, 46, .05), transparent 70%) !important;
+}
+/* -- logo stays on one line on phones -- */
+html.zi-v2 .logo {
+  font-family: inherit;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+/* -- quieter hero card light and glows -- */
+html.zi-v2.dk .lp-mock {
+  background:
+    linear-gradient(rgba(18, 18, 24, .94), rgba(18, 18, 24, .94)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(255, 255, 255, .07) 0deg, rgba(255, 59, 92, .4) 30deg,
+      rgba(255, 255, 255, .07) 70deg, rgba(255, 255, 255, .07) 360deg) border-box !important;
+  animation-duration: 14s, 6.4s !important;
+}
+html.zi-v2:not(.dk) .lp-mock {
+  background:
+    linear-gradient(rgba(255, 252, 245, .97), rgba(255, 252, 245, .97)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(43, 33, 27, .12) 0deg, rgba(179, 18, 46, .4) 30deg,
+      rgba(43, 33, 27, .12) 70deg, rgba(43, 33, 27, .12) 360deg) border-box !important;
+  animation-duration: 14s, 6.4s !important;
+}
+html.zi-v2 .btn.red { animation: zv-glow-soft 3.6s ease-in-out infinite !important; }
+@keyframes zv-glow-soft {
+  0%, 100% { box-shadow: 0 6px 16px -10px rgba(200, 16, 46, .55); }
+  50% { box-shadow: 0 8px 22px -10px rgba(200, 16, 46, .7); }
+}
+html.zi-v2.dk .lp-bar s { box-shadow: 0 0 8px -2px rgba(255, 59, 92, .35) !important; }
+html.zi-v2:not(.dk) .lp-bar s { box-shadow: none !important; }
+html.zi-v2 .lp-hero h1 em { padding-bottom: .1em; }
+/* -- warm cream light mode -- */
+html.zi-v2:not(.dk) body { background-color: #f3ecdf; }

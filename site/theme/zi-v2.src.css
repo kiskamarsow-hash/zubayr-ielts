@@ -978,3 +978,177 @@ html.zi-v2.zv-lite .skill,
 html.zi-v2.zv-lite .test {
   background-image: none !important;
 }
+/* =====================================================================
+   19. Website Improvement fixes (5 Dec)
+   ===================================================================== */
+
+/* -- calmer background: soft static glow instead of the rotating "radar" -- */
+html.zi-v2::before {
+  animation: none !important;
+  rotate: none !important;
+  will-change: auto !important;
+  background: radial-gradient(55% 45% at 72% 18%, rgba(200, 16, 46, .07), transparent 70%),
+              radial-gradient(45% 40% at 18% 85%, rgba(255, 59, 92, .04), transparent 70%) !important;
+  filter: none !important;
+}
+html.zi-v2:not(.zi-dk)::before {
+  background: radial-gradient(55% 45% at 75% 15%, rgba(214, 120, 60, .08), transparent 70%),
+              radial-gradient(45% 40% at 15% 90%, rgba(179, 18, 46, .05), transparent 70%) !important;
+}
+html.zi-v2.zi-dk body::before { opacity: .6; }
+html.zi-v2.zi-dk body::after { opacity: .6; }
+
+/* -- goal card: quieter border light, solid hairline divider -- */
+html.zi-v2.zi-dk .goal {
+  background:
+    linear-gradient(rgba(18, 18, 24, .96), rgba(18, 18, 24, .96)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(255, 255, 255, .07) 0deg, rgba(255, 59, 92, .35) 30deg,
+      rgba(255, 255, 255, .07) 70deg, rgba(255, 255, 255, .07) 360deg) border-box !important;
+  animation-duration: 14s !important;
+}
+html.zi-v2:not(.zi-dk) .goal {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(43, 33, 27, .14) 0deg, rgba(179, 18, 46, .4) 30deg,
+      rgba(43, 33, 27, .14) 70deg, rgba(43, 33, 27, .14) 360deg) border-box !important;
+  animation-duration: 14s !important;
+}
+html.zi-v2 .goal .r {
+  border-left-style: solid !important;
+  border-left-color: var(--line) !important;
+}
+html.zi-v2.zi-dk .goal .r { border-left-color: rgba(255, 255, 255, .07) !important; }
+
+/* -- softer glows everywhere -- */
+html.zi-v2.zi-dk .test:hover,
+html.zi-v2.zi-dk .skill:hover,
+html.zi-v2.zi-dk .card:hover {
+  border-color: rgba(255, 59, 92, .22) !important;
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, .75), 0 0 22px -10px rgba(200, 16, 46, .22), inset 0 1px 0 rgba(255, 255, 255, .1) !important;
+}
+html.zi-v2.zi-dk .meter > i,
+html.zi-v2.zi-dk .bar > i { box-shadow: 0 0 8px -2px rgba(255, 59, 92, .35) !important; }
+html.zi-v2:not(.zi-dk) .meter > i,
+html.zi-v2:not(.zi-dk) .bar > i { box-shadow: none !important; }
+html.zi-v2.zi-dk .goal .big em { text-shadow: 0 0 16px rgba(255, 59, 92, .25) !important; animation: none !important; }
+html.zi-v2:not(.zi-dk) .goal .big em { animation: none !important; text-shadow: none !important; }
+html.zi-v2 .btn.red,
+html.zi-v2 .au-go { animation: zv-glow-soft 3.6s ease-in-out infinite !important; }
+@keyframes zv-glow-soft {
+  0%, 100% { box-shadow: 0 6px 16px -10px rgba(200, 16, 46, .55); }
+  50% { box-shadow: 0 8px 22px -10px rgba(200, 16, 46, .7); }
+}
+html.zi-v2 .rail a[aria-current=page] { animation: none !important; }
+html.zi-v2 .zai-b { animation: zv-float 6.8s ease-in-out infinite !important; }
+html.zi-v2.zi-dk .skill .ico { box-shadow: inset 0 0 0 1px rgba(255, 59, 92, .2) !important; }
+
+/* -- mobile: heading comma/descenders no longer clipped by the gradient text -- */
+html.zi-v2 .hello h1 {
+  padding-bottom: .14em;
+  margin-bottom: -.14em;
+}
+
+/* -- Listen sound-wave bars sit beside the button instead of wrapping under it -- */
+html.zi-v2 .zs { position: relative; overflow: visible; }
+html.zi-v2 .zs .zv-eq {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  margin: 0;
+  translate: 0 -50%;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+html.zi-v2 .zs.zv-playing .zv-eq { opacity: 1; }
+
+/* -- Owner panel and other wrapping segmented tabs: rounded box, not a squashed pill -- */
+html.zi-v2.zi-dk .seg { border-radius: 16px !important; }
+
+/* -- sign-in page follows its own switch (see zi-v2-fx.js) -- */
+html.zi-v2:not(.dk) .au-card {
+  background:
+    linear-gradient(rgba(255, 252, 245, .94), rgba(255, 252, 245, .94)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(43, 33, 27, .12) 0deg, rgba(179, 18, 46, .4) 30deg,
+      rgba(43, 33, 27, .12) 70deg, rgba(43, 33, 27, .12) 360deg) border-box !important;
+}
+html.zi-v2.dk .au-card {
+  background:
+    linear-gradient(rgba(18, 18, 24, .92), rgba(18, 18, 24, .92)) padding-box,
+    conic-gradient(from var(--zv-ang),
+      rgba(255, 255, 255, .07) 0deg, rgba(255, 59, 92, .4) 30deg,
+      rgba(255, 255, 255, .07) 70deg, rgba(255, 255, 255, .07) 360deg) border-box !important;
+}
+html.zi-v2 .au-card { animation-duration: 14s, 6.4s !important; }
+
+/* =====================================================================
+   20. Light mode: warm cream with more character (light mode only)
+   ===================================================================== */
+html.zi-v2:not(.zi-dk) {
+  --bg: #f3ecdf;
+  --card: #fffcf5;
+  --ink: #1e1814;
+  --ink2: #574b42;
+  --ink3: #8a7c70;
+  --line: #e2d7c4;
+  --line2: #cdbda4;
+  --red: #b3122e;
+  --redsoft: rgba(179, 18, 46, .08);
+  --ambersoft: rgba(214, 130, 40, .12);
+}
+html.zi-v2:not(.zi-dk) body {
+  background-color: #f3ecdf;
+  background-image:
+    radial-gradient(900px 600px at 85% -10%, rgba(214, 120, 60, .08), transparent 60%),
+    radial-gradient(700px 500px at 5% 110%, rgba(179, 18, 46, .05), transparent 60%);
+  color: #1e1814;
+}
+html.zi-v2:not(.zi-dk) .rail {
+  background: #1c1612 !important;
+  border-right: 1px solid rgba(255, 236, 214, .06) !important;
+}
+html.zi-v2:not(.zi-dk) .card,
+html.zi-v2:not(.zi-dk) .rows,
+html.zi-v2:not(.zi-dk) .skill,
+html.zi-v2:not(.zi-dk) .test,
+html.zi-v2:not(.zi-dk) .stat {
+  background-color: #fffcf5 !important;
+  border-color: #2b211b !important;
+  box-shadow: 3px 3px 0 #2b211b !important;
+}
+html.zi-v2:not(.zi-dk) .card:hover,
+html.zi-v2:not(.zi-dk) .skill:hover,
+html.zi-v2:not(.zi-dk) .test:hover {
+  box-shadow: 4px 4px 0 #b3122e !important;
+}
+html.zi-v2:not(.zi-dk) .main h1,
+html.zi-v2:not(.zi-dk) .main h2,
+html.zi-v2:not(.zi-dk) .main h3 { color: #1e1814; }
+html.zi-v2:not(.zi-dk) .stat > span:first-child,
+html.zi-v2:not(.zi-dk) .goal small {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #9a5a2e;
+}
+html.zi-v2:not(.zi-dk) .stat > b,
+html.zi-v2:not(.zi-dk) .goal .big { font-family: var(--zv-display); color: #1e1814; }
+html.zi-v2:not(.zi-dk) .goal .big em { color: #b3122e; font-style: normal; }
+html.zi-v2:not(.zi-dk) .skill .ico {
+  background: #f6e7d6 !important;
+  color: #b3122e !important;
+}
+html.zi-v2:not(.zi-dk) ::selection { background: rgba(179, 18, 46, .14); color: #7d0c20; }
+/* sign-in: if the site's dark class is on but the page's own switch is light, stay light */
+html.zi-v2.zi-dk:not(.dk):has(.au) {
+  background: #f3ecdf !important;
+  color: #1e1814 !important;
+  color-scheme: light;
+}
+
+html.zi-v2 .goal .r { border-top-color: var(--line) !important; }
+html.zi-v2.zi-dk .goal .r { border-top-color: rgba(255, 255, 255, .07) !important; }
