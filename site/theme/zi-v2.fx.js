@@ -8,6 +8,28 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* Lite mode for weak devices: fewer cores/memory, data saver, or a slow first second */
+  var nav = navigator, conn = nav.connection || {};
+  function lite() { return D.classList.contains('zv-lite'); }
+  if ((nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4 || conn.saveData) D.classList.add('zv-lite');
+  function probe() {
+    if (lite() || reduce || document.hidden) return;
+    var f = [], last = 0;
+    function tick(t) {
+      if (last) f.push(t - last);
+      last = t;
+      if (f.length < 90) return requestAnimationFrame(tick);
+      var slow = 0, sum = 0;
+      for (var i = 0; i < f.length; i++) { sum += f[i]; if (f[i] > 34) slow++; }
+      if (sum / f.length > 22 || slow > f.length * 0.2) {
+        D.classList.add('zv-lite');
+        try { sessionStorage.setItem('zv-lite', '1'); } catch (e) {}
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  try { if (sessionStorage.getItem('zv-lite') === '1') D.classList.add('zv-lite'); } catch (e) {}
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
@@ -15,7 +37,7 @@
 
   /* ---------- 1. Silk waves + floating particles (front page, sign-in, sign-up) ---------- */
   function silk() {
-    if (reduce || !finePointer) return;
+    if (reduce || !finePointer || lite()) return;
     if (!document.querySelector('.lp, .au')) return;
     var c = document.createElement('canvas');
     c.setAttribute('aria-hidden', 'true');
@@ -50,6 +72,7 @@
 
     function frame() {
       if (!running) return;
+      if (lite()) { c.remove(); return; }
       t += 16;
       ptr.x += (ptr.tx - ptr.x) * 0.06;
       ptr.y += (ptr.ty - ptr.y) * 0.06;
@@ -100,7 +123,8 @@
     }
     function scan() { var b = document.querySelectorAll('.zs'); for (var i = 0; i < b.length; i++) attach(b[i]); }
     scan();
-    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    setTimeout(scan, 1500);
+    setTimeout(scan, 4000);
 
     document.addEventListener('click', function (e) {
       var btn = e.target.closest && e.target.closest('.zs');
@@ -124,5 +148,6 @@
   ready(function () {
     try { silk(); } catch (e) {}
     try { eqBars(); } catch (e) {}
+    setTimeout(probe, 1200);
   });
 })();

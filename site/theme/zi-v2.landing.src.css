@@ -350,3 +350,109 @@ html.zi-v2:not(.dk) .lp-bar s {
 html.zi-v2.dk body {
   background-color: transparent !important;
 }
+/* =====================================================================
+   18. Performance
+   - Everyone: background glow rotates with a GPU transform instead of
+     being redrawn every frame; no backdrop blur on cards that repaint.
+   - html.zv-lite (weak devices, touch, data saver, or a slow first
+     second, set by zi-v2-fx.js): no backdrop blur at all, no
+     paint-heavy loops. Cheap transform/opacity motion stays.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+html.zi-v2::before {
+  inset: auto !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 160vmax !important;
+  height: 160vmax !important;
+  margin: -80vmax 0 0 -80vmax;
+  --zv-ang: 0deg;
+  will-change: transform;
+  animation: zv-rot 40s linear infinite !important;
+}
+}
+@keyframes zv-rot { to { rotate: 360deg; } }
+
+/* cards whose border light repaints every frame: drop the backdrop blur
+   (their background is already almost opaque) */
+html.zi-v2 .goal,
+html.zi-v2 .au-card,
+html.zi-v2 .lp-mock {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* lighter blur everywhere else */
+html.zi-v2.zi-dk .card,
+html.zi-v2.zi-dk .zx-card,
+html.zi-v2.zi-dk .stat,
+html.zi-v2.zi-dk .skill,
+html.zi-v2.zi-dk .test,
+html.zi-v2.zi-dk .rows,
+html.zi-v2.zi-dk .tabs-m,
+html.zi-v2.dk .lp-stats div,
+html.zi-v2.dk .lp-f,
+html.zi-v2.dk .lp-steps li,
+html.zi-v2.dk .lp-box,
+html.zi-v2.dk .lp-q,
+html.zi-v2.dk .lp-stage,
+html.zi-v2.dk .lp-ge div {
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+}
+
+html.zi-v2.zi-dk body::before,
+html.zi-v2.zi-dk body::after,
+html.zi-v2.dk body::before,
+html.zi-v2.dk body::after {
+  will-change: transform;
+}
+
+/* ---------- Lite mode ---------- */
+html.zi-v2.zv-lite *,
+html.zi-v2.zv-lite .rail,
+html.zi-v2.zv-lite .nav {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.zi-v2.zi-dk.zv-lite .card,
+html.zi-v2.zi-dk.zv-lite .stat,
+html.zi-v2.zi-dk.zv-lite .skill,
+html.zi-v2.zi-dk.zv-lite .test,
+html.zi-v2.zi-dk.zv-lite .zx-card,
+html.zi-v2.zi-dk.zv-lite .rows,
+html.zi-v2.zi-dk.zv-lite .tabs-m,
+html.zi-v2.dk.zv-lite .lp-stats div,
+html.zi-v2.dk.zv-lite .lp-f,
+html.zi-v2.dk.zv-lite .lp-steps li,
+html.zi-v2.dk.zv-lite .lp-box,
+html.zi-v2.dk.zv-lite .lp-q,
+html.zi-v2.dk.zv-lite .lp-stage,
+html.zi-v2.dk.zv-lite .lp-ge div {
+  background-color: rgba(20, 20, 27, .94) !important;
+}
+html.zi-v2.zv-lite::before { content: none !important; }
+html.zi-v2.zv-lite body::before,
+html.zi-v2.zv-lite body::after { animation: none !important; will-change: auto; }
+html.zi-v2.zv-lite .goal { animation: none !important; }
+html.zi-v2.zv-lite .au-card { animation: zv-levitate-sm 6.4s ease-in-out infinite !important; }
+html.zi-v2.zv-lite .lp-mock { animation: zv-levitate 6.4s ease-in-out infinite !important; }
+html.zi-v2.zv-lite .hello h1,
+html.zi-v2.zv-lite .lp-hero h1 em,
+html.zi-v2.zv-lite .lp-end,
+html.zi-v2.zv-lite .goal .big em,
+html.zi-v2.zv-lite .btn.red,
+html.zi-v2.zv-lite .au-go,
+html.zi-v2.zv-lite .rail a[aria-current=page],
+html.zi-v2.zv-lite .meter > i,
+html.zi-v2.zv-lite .bar > i,
+html.zi-v2.zv-lite .lp-bar s {
+  animation: none !important;
+}
+html.zi-v2.zv-lite .zai-b { animation: zv-float 6.8s ease-in-out infinite !important; }
+html.zi-v2.zv-lite .card,
+html.zi-v2.zv-lite .stat,
+html.zi-v2.zv-lite .skill,
+html.zi-v2.zv-lite .test {
+  background-image: none !important;
+}
