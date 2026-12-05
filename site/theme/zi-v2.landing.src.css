@@ -346,3 +346,7 @@ html.zi-v2:not(.dk) .lp-bar s {
   0%, 100% { box-shadow: 0 6px 18px -8px rgba(200, 16, 46, .55); }
   50% { box-shadow: 0 0 0 1px rgba(200, 16, 46, .25), 0 0 26px -4px rgba(200, 16, 46, .5); }
 }
+/* body must stay transparent in dark so the orbs and silk canvas show through */
+html.zi-v2.dk body {
+  background-color: transparent !important;
+}

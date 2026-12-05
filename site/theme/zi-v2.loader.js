@@ -18,6 +18,7 @@
   l.rel = 'stylesheet'; l.href = '/assets/zi-v2.css' + (v ? '?v=' + v[1] : '');
   document.head.appendChild(l);
   D.classList.add('zi-v2');
+  var fx = document.createElement('script'); fx.src = '/assets/zi-v2-fx.js' + (v ? '?v=' + v[1] : ''); fx.defer = true; document.head.appendChild(fx);
 
   /* theme follows the device unless the student picked one with the switch */
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
@@ -35,7 +36,7 @@
 
   /* glide colours when the student flips the theme switch */
   new MutationObserver(function (m) {
-    for (var i = 0; i < m.length; i++) if (m[i].oldValue !== null && (m[i].oldValue.indexOf('zi-dk') >= 0) !== D.classList.contains('zi-dk')) {
+    for (var i = 0; i < m.length; i++) if (m[i].oldValue !== null && ((' ' + m[i].oldValue + ' ').indexOf(' zi-dk ') >= 0) !== D.classList.contains('zi-dk')) {
       D.classList.add('zv-swap'); clearTimeout(D._zvs); D._zvs = setTimeout(function () { D.classList.remove('zv-swap'); }, 600); break;
     }
   }).observe(D, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
